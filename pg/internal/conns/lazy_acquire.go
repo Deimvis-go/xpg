@@ -275,3 +275,8 @@ func (ebr errBatchResults) QueryRow() pgx.Row {
 func (ebr errBatchResults) Close() error {
 	return ebr.err
 }
+
+// Tx returns nil because acquiring the connection failed before the batch was sent.
+func (errBatchResults) Tx() pgx.Tx {
+	return nil
+}
